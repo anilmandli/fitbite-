@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FitBite — Eat Smart. Live Strong.</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #22c55e;
+  --green-dark: #16a34a;
+  --green-light: #dcfce7;
+  --green-pale: #f0fdf4;
+  --orange: #f97316;
+  --orange-light: #fff7ed;
+  --yellow: #eab308;
+  --blue: #3b82f6;
+  --blue-light: #eff6ff;
+  --purple: #a855f7;
+  --red: #ef4444;
+  --text: #0f172a;
+  --text2: #475569;
+  --text3: #94a3b8;
+  --bg: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* SCREEN SYSTEM */
+.screen { display: none; min-height: 100vh; flex-direction: column; animation: fadeIn 0.3s ease; }
+.screen.active { display: flex; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* SPLASH */
+#splash {
+  background: linear-gradient(160deg, #16a34a 0%, #22c55e 60%, #4ade80 100%);
+  align-items: center; justify-content: center; gap: 0;
+}
+.splash-blob {
+  position: absolute; border-radius: 50%; background: rgba(255,255,255,0.08);
+}
+.splash-blob-1 { width: 300px; height: 300px; top: -80px; right: -80px; }
+.splash-blob-2 { width: 200px; height: 200px; bottom: 100px; left: -60px; }
+.splash-logo-wrap { text-align: center; z-index: 1; }
+.splash-icon {
+  width: 100px; height: 100px; background: rgba(255,255,255,0.2);
+  border-radius: 32px; display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; margin: 0 auto 20px;
+  backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);
+  animation: bounce 1s ease 0.5s both;
+}
+@keyframes bounce { 0%{transform:scale(0.5); opacity:0} 70%{transform:scale(1.1)} 100%{transform:scale(1); opacity:1} }
+.splash-title {
+  font-family: 'Nunito', sans-serif;
+  font-size: 3rem; font-weight: 900; color: #fff;
+  letter-spacing: -1px; line-height: 1;
+}
+.splash-sub { color: rgba(255,255,255,0.8); font-size: 1rem; margin-top: 8px; font-weight: 500; }
+.splash-tagline {
+  margin-top: 60px; color: rgba(255,255,255,0.7); font-size: 0.85rem;
+  animation: fadeIn 1s ease 1s both;
+}
+
+/* STATUS BAR */
+.status-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 20px 0; font-size: 0.75rem; font-weight: 700; color: var(--text);
+}
+.status-time { font-size: 0.9rem; }
+.status-icons { display: flex; gap: 5px; align-items: center; }
+.signal-dot { width: 4px; border-radius: 1px; background: var(--text); }
+
+/* HEADER */
+.app-header {
+  padding: 16px 20px 12px;
+  background: var(--white);
+  position: sticky; top: 0; z-index: 50;
+  border-bottom: 1px solid var(--border);
+}
+.header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.location-btn {
+  display: flex; align-items: center; gap: 6px;
+  background: none; border: none; cursor: pointer; font-family: inherit;
+}
+.location-pin { font-size: 1rem; }
+.location-text { font-size: 0.8rem; color: var(--text2); }
+.location-name { font-weight: 700; font-size: 0.95rem; color: var(--text); }
+.location-arrow { font-size: 0.6rem; color: var(--green); margin-left: 2px; }
+.header-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; position: relative; transition: all 0.2s;
+}
+.icon-btn:active { transform: scale(0.92); }
+.badge {
+  position: absolute; top: -2px; right: -2px;
+  background: var(--red); color: #fff; font-size: 0.6rem;
+  font-weight: 800; width: 16px; height: 16px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* SEARCH BAR */
+.search-wrap { position: relative; }
+.search-bar {
+  width: 100%; padding: 11px 16px 11px 42px;
+  background: var(--bg); border: 1.5px solid var(--border);
+  border-radius: 12px; font-family: inherit; font-size: 0.875rem;
+  color: var(--text); transition: all 0.2s;
+}
+.search-bar:focus { outline: none; border-color: var(--green); background: #fff; }
+.search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1rem; }
+
+/* SCROLL CONTAINER */
+.scroll-x { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+
+/* SECTION */
+.section { padding: 0 20px; margin-bottom: 24px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.section-title { font-size: 1.05rem; font-weight: 800; color: var(--text); }
+.see-all { font-size: 0.8rem; font-weight: 700; color: var(--green); background: none; border: none; cursor: pointer; font-family: inherit; }
+
+/* GOAL BANNER */
+.goal-banner {
+  margin: 16px 20px;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  border-radius: 20px; padding: 18px 20px;
+  position: relative; overflow: hidden;
+}
+.goal-banner::after {
+  content: '🥗';
+  position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+  font-size: 3.5rem; opacity: 0.3;
+}
+.goal-label { font-size: 0.72rem; color: rgba(255,255,255,0.75); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.goal-title { font-size: 1.1rem; font-weight: 800; color: #fff; margin-top: 2px; }
+.goal-progress-wrap { margin-top: 10px; background: rgba(255,255,255,0.2); height: 6px; border-radius: 3px; }
+.goal-progress-bar { height: 100%; border-radius: 3px; background: #fff; transition: width 1s ease; }
+.goal-stats { display: flex; justify-content: space-between; margin-top: 8px; }
+.goal-stat { font-size: 0.78rem; color: rgba(255,255,255,0.85); font-weight: 600; }
+.goal-stat span { color: #fff; font-weight: 800; }
+
+/* CATEGORY PILLS */
+.cat-pill {
+  flex-shrink: 0; padding: 9px 18px;
+  border-radius: 30px; border: 1.5px solid var(--border);
+  background: var(--white); font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; white-space: nowrap; display: flex; align-items: center; gap: 6px;
+  font-family: inherit; color: var(--text2); transition: all 0.2s;
+}
+.cat-pill:active { transform: scale(0.95); }
+.cat-pill.active { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* RESTAURANT CARD */
+.rest-card {
+  background: var(--white); border-radius: 20px;
+  box-shadow: var(--shadow); overflow: hidden;
+  cursor: pointer; transition: all 0.25s; flex-shrink: 0; width: 230px;
+}
+.rest-card:active { transform: scale(0.97); }
+.rest-img {
+  height: 130px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; overflow: hidden;
+}
+.rest-img-bg { position: absolute; inset: 0; }
+.rest-discount {
+  position: absolute; top: 10px; left: 10px;
+  background: var(--orange); color: #fff;
+  font-size: 0.65rem; font-weight: 800; padding: 3px 8px; border-radius: 6px;
+  font-family: 'Nunito', sans-serif;
+}
+.rest-veg { position: absolute; top: 10px; right: 10px; background: #fff; border-radius: 6px; padding: 3px 7px; font-size: 0.65rem; font-weight: 700; color: var(--green); border: 1px solid var(--green); }
+.rest-info { padding: 12px 14px; }
+.rest-name { font-weight: 800; font-size: 0.95rem; color: var(--text); }
+.rest-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.rest-rating { font-size: 0.75rem; font-weight: 700; color: var(--green); display: flex; align-items: center; gap: 3px; }
+.rest-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+.rest-time { font-size: 0.75rem; color: var(--text2); font-weight: 600; }
+.rest-cuisine { font-size: 0.72rem; color: var(--text3); margin-top: 2px; }
+.rest-calorie-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: var(--green-light); color: var(--green-dark);
+  font-size: 0.68rem; font-weight: 700; padding: 3px 8px;
+  border-radius: 6px; margin-top: 6px;
+}
+
+/* PROMO BANNER */
+.promo-card {
+  flex-shrink: 0; width: 280px; border-radius: 16px;
+  padding: 18px; position: relative; overflow: hidden; cursor: pointer;
+}
+.promo-card.green { background: linear-gradient(135deg, #22c55e, #4ade80); }
+.promo-card.orange { background: linear-gradient(135deg, #f97316, #fb923c); }
+.promo-card.blue { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+.promo-title { font-size: 1rem; font-weight: 800; color: #fff; }
+.promo-sub { font-size: 0.75rem; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.promo-code { margin-top: 10px; background: rgba(255,255,255,0.25); border-radius: 8px; padding: 5px 10px; display: inline-block; font-size: 0.75rem; font-weight: 800; color: #fff; }
+.promo-emoji { position: absolute; right: 16px; bottom: 10px; font-size: 3rem; opacity: 0.4; }
+
+/* FOOD ITEM CARD */
+.food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.food-card {
+  background: var(--white); border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden;
+  cursor: pointer; transition: all 0.2s;
+}
+.food-card:active { transform: scale(0.97); }
+.food-img { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 3rem; position: relative; }
+.food-badge {
+  position: absolute; bottom: 6px; left: 6px;
+  background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+  color: #fff; font-size: 0.6rem; font-weight: 700;
+  padding: 3px 7px; border-radius: 5px;
+}
+.food-body { padding: 10px 12px 12px; }
+.food-name { font-weight: 800; font-size: 0.85rem; line-height: 1.2; }
+.food-cal { font-size: 0.72rem; color: var(--green); font-weight: 700; margin-top: 3px; }
+.food-macros { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.macro-tag {
+  font-size: 0.6rem; font-weight: 700; padding: 2px 6px; border-radius: 5px;
+}
+.macro-p { background: #eff6ff; color: #1d4ed8; }
+.macro-c { background: #fff7ed; color: #c2410c; }
+.macro-f { background: #f0fdf4; color: #15803d; }
+.food-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.food-price { font-weight: 800; font-size: 0.95rem; color: var(--text); }
+.add-btn {
+  background: var(--green); color: #fff; border: none;
+  width: 30px; height: 30px; border-radius: 9px;
+  font-size: 1.1rem; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-family: inherit;
+}
+.add-btn:active { transform: scale(0.88); }
+.qty-ctrl {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--green-light); border-radius: 9px; padding: 2px 4px;
+}
+.qty-btn {
+  width: 26px; height: 26px; background: var(--green); color: #fff;
+  border: none; border-radius: 7px; font-size: 0.9rem; font-weight: 800;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-family: inherit;
+}
+.qty-num { font-size: 0.85rem; font-weight: 800; color: var(--green-dark); min-width: 16px; text-align: center; }
+
+/* RESTAURANT DETAIL SCREEN */
+.rest-hero { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; }
+.hero-back {
+  position: absolute; top: 16px; left: 16px;
+  width: 40px; height: 40px; background: rgba(255,255,255,0.9);
+  border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  backdrop-filter: blur(4px); z-index: 5;
+}
+.hero-fav {
+  position: absolute; top: 16px; right: 16px;
+  width: 40px; height: 40px; background: rgba(255,255,255,0.9);
+  border-radius: 50%; border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  backdrop-filter: blur(4px); z-index: 5;
+}
+.rest-detail-info { padding: 20px 20px 12px; background: var(--white); }
+.rest-detail-name { font-size: 1.3rem; font-weight: 900; }
+.rest-detail-meta { display: flex; gap: 16px; margin-top: 10px; }
+.detail-stat { display: flex; flex-direction: column; align-items: center; }
+.detail-stat-val { font-size: 1rem; font-weight: 800; }
+.detail-stat-label { font-size: 0.65rem; color: var(--text3); font-weight: 600; }
+.detail-divider { width: 1px; background: var(--border); }
+.nutrition-summary {
+  display: flex; gap: 10px; padding: 14px 20px;
+  background: var(--green-pale); border-bottom: 1px solid var(--green-light);
+  overflow-x: auto; scrollbar-width: none;
+}
+.nutrition-summary::-webkit-scrollbar { display: none; }
+.nut-chip {
+  flex-shrink: 0; text-align: center; background: var(--white);
+  border-radius: 12px; padding: 10px 14px; border: 1px solid var(--green-light);
+}
+.nut-chip-val { font-size: 0.95rem; font-weight: 800; }
+.nut-chip-label { font-size: 0.62rem; color: var(--text3); font-weight: 600; margin-top: 1px; }
+.nut-chip.cal .nut-chip-val { color: var(--orange); }
+.nut-chip.prot .nut-chip-val { color: var(--blue); }
+.nut-chip.carb .nut-chip-val { color: var(--yellow); }
+.nut-chip.fat .nut-chip-val { color: var(--purple); }
+.nut-chip.fiber .nut-chip-val { color: var(--green); }
+
+/* MENU TABS */
+.menu-tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; background: var(--white); border-bottom: 1px solid var(--border); padding: 0 20px; }
+.menu-tabs::-webkit-scrollbar { display: none; }
+.menu-tab {
+  flex-shrink: 0; padding: 12px 16px; font-size: 0.8rem; font-weight: 700;
+  color: var(--text3); border: none; background: none; cursor: pointer;
+  border-bottom: 2.5px solid transparent; transition: all 0.2s; font-family: inherit;
+  white-space: nowrap;
+}
+.menu-tab.active { color: var(--green); border-bottom-color: var(--green); }
+
+/* MENU ITEM LIST */
+.menu-item {
+  display: flex; gap: 14px; padding: 16px 20px;
+  border-bottom: 1px solid var(--border); background: var(--white);
+  cursor: pointer; align-items: flex-start;
+}
+.menu-item:active { background: var(--bg); }
+.menu-item-img {
+  width: 90px; height: 85px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem; flex-shrink: 0; overflow: hidden;
+}
+.menu-item-info { flex: 1; }
+.menu-item-name { font-weight: 800; font-size: 0.9rem; }
+.menu-item-desc { font-size: 0.75rem; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+.menu-item-macros { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.menu-item-price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+.veg-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--green); position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.veg-dot::after { content:''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+.nonveg-dot { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--red); position: relative; display: inline-flex; align-items: center; justify-content: center; }
+.nonveg-dot::after { content:''; width: 5px; height: 5px; border-radius: 50%; background: var(--red); }
+.calorie-pill {
+  display: inline-flex; align-items: center; gap: 3px;
+  background: var(--orange-light); color: var(--orange);
+  font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 6px;
+}
+
+/* NUTRITION MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 200;
+  align-items: flex-end; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-sheet {
+  background: var(--white); border-radius: 24px 24px 0 0;
+  width: 100%; max-width: 430px; padding: 24px;
+  animation: slideUp 0.3s ease;
+  max-height: 90vh; overflow-y: auto;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 40px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 20px; }
+.modal-food-header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+.modal-food-img { width: 80px; height: 80px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+.modal-food-name { font-size: 1.1rem; font-weight: 900; }
+.modal-food-sub { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+.modal-food-price { font-size: 1.2rem; font-weight: 900; color: var(--green); margin-top: 6px; }
+
+/* NUTRITION CHART */
+.nut-chart { margin: 4px 0 20px; }
+.nut-chart-title { font-size: 0.8rem; font-weight: 700; color: var(--text2); margin-bottom: 12px; }
+.nut-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.nut-label { font-size: 0.78rem; font-weight: 600; color: var(--text); min-width: 80px; }
+.nut-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.nut-bar { height: 100%; border-radius: 4px; transition: width 0.8s ease; }
+.nut-bar.cal { background: var(--orange); }
+.nut-bar.prot { background: var(--blue); }
+.nut-bar.carb { background: var(--yellow); }
+.nut-bar.fat { background: var(--purple); }
+.nut-bar.fiber { background: var(--green); }
+.nut-val { font-size: 0.78rem; font-weight: 800; min-width: 45px; text-align: right; }
+
+/* NUTRITIONAL SCORE */
+.health-score {
+  background: var(--green-pale); border: 1px solid var(--green-light);
+  border-radius: 16px; padding: 16px; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 14px;
+}
+.health-score-circle {
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--green); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+.hs-num { font-size: 1.2rem; font-weight: 900; color: #fff; font-family: 'Nunito', sans-serif; }
+.hs-max { font-size: 0.55rem; color: rgba(255,255,255,0.7); font-weight: 700; }
+.hs-text h4 { font-size: 0.9rem; font-weight: 800; color: var(--green-dark); }
+.hs-text p { font-size: 0.75rem; color: var(--text2); margin-top: 3px; line-height: 1.4; }
+
+/* MODAL ACTIONS */
+.modal-qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.modal-qty-label { font-size: 0.85rem; font-weight: 700; }
+.modal-qty-ctrl { display: flex; align-items: center; gap: 12px; background: var(--bg); border-radius: 12px; padding: 6px 10px; }
+.modal-qty-btn { width: 32px; height: 32px; background: var(--green); color: #fff; border: none; border-radius: 9px; font-size: 1.1rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.modal-qty-num { font-size: 1rem; font-weight: 800; min-width: 20px; text-align: center; }
+.add-to-cart-btn {
+  width: 100%; padding: 16px; border-radius: 14px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff; border: none; font-family: inherit;
+  font-size: 1rem; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.2s;
+}
+.add-to-cart-btn:active { transform: scale(0.98); }
+
+/* CART BOTTOM BAR */
+.cart-bar {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+  width: calc(100% - 40px); max-width: 390px;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  border-radius: 16px; padding: 14px 18px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; box-shadow: 0 8px 32px rgba(34,197,94,0.4);
+  z-index: 100; display: none;
+  animation: slideUp 0.3s ease;
+}
+.cart-bar.show { display: flex; }
+.cart-bar-left { display: flex; flex-direction: column; }
+.cart-items-count { font-size: 0.72rem; color: rgba(255,255,255,0.8); font-weight: 600; }
+.cart-total { font-size: 1rem; font-weight: 900; color: #fff; }
+.cart-bar-right { display: flex; align-items: center; gap: 6px; color: #fff; font-weight: 800; font-size: 0.9rem; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  background: var(--white); border-top: 1px solid var(--border);
+  display: flex; z-index: 101; padding-bottom: env(safe-area-inset-bottom);
+}
+.nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  gap: 3px; padding: 10px 0; cursor: pointer; border: none;
+  background: none; font-family: inherit; transition: all 0.2s;
+}
+.nav-icon { font-size: 1.3rem; }
+.nav-label { font-size: 0.6rem; font-weight: 700; color: var(--text3); }
+.nav-item.active .nav-label { color: var(--green); }
+.nav-item.active .nav-icon { transform: scale(1.15); }
+.nav-active-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--green); margin: 0 auto; }
+
+/* CART SCREEN */
+.cart-header { padding: 20px; background: var(--white); border-bottom: 1px solid var(--border); }
+.cart-header h2 { font-size: 1.3rem; font-weight: 900; }
+.cart-item-row { display: flex; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--white); align-items: center; }
+.cart-item-img { width: 60px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-weight: 700; font-size: 0.875rem; }
+.cart-item-cal { font-size: 0.72rem; color: var(--green); font-weight: 700; margin-top: 2px; }
+.cart-item-price { font-weight: 800; font-size: 0.9rem; }
+
+/* NUTRITION SUMMARY CART */
+.cart-nut-box {
+  margin: 16px 20px; background: var(--green-pale);
+  border: 1px solid var(--green-light); border-radius: 16px; padding: 16px;
+}
+.cart-nut-title { font-size: 0.8rem; font-weight: 800; color: var(--green-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
+.cart-nut-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.cart-nut-item { text-align: center; }
+.cart-nut-val { font-size: 1rem; font-weight: 900; }
+.cart-nut-label { font-size: 0.62rem; font-weight: 600; color: var(--text3); margin-top: 2px; }
+
+/* BILL */
+.bill-box { margin: 0 20px 16px; background: var(--white); border-radius: 16px; padding: 16px; border: 1px solid var(--border); }
+.bill-row { display: flex; justify-content: space-between; font-size: 0.825rem; padding: 5px 0; color: var(--text2); }
+.bill-row.total { font-weight: 900; font-size: 0.95rem; color: var(--text); border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 12px; }
+
+/* CHECKOUT BTN */
+.checkout-btn {
+  position: fixed; bottom: 70px; left: 50%; transform: translateX(-50%);
+  width: calc(100% - 40px); max-width: 390px;
+  padding: 16px; border-radius: 16px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #fff; border: none; font-family: inherit;
+  font-size: 1rem; font-weight: 800; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 100; box-shadow: 0 8px 32px rgba(34,197,94,0.35);
+}
+
+/* PROFILE */
+.profile-header { background: linear-gradient(135deg, #16a34a, #22c55e); padding: 40px 20px 30px; text-align: center; }
+.profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: rgba(255,255,255,0.25); margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; border: 3px solid rgba(255,255,255,0.4); }
+.profile-name { font-size: 1.2rem; font-weight: 900; color: #fff; }
+.profile-goal { font-size: 0.8rem; color: rgba(255,255,255,0.8); margin-top: 4px; }
+.today-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 20px; }
+.today-stat { background: var(--white); border-radius: 14px; padding: 14px 8px; text-align: center; border: 1px solid var(--border); }
+.today-stat-val { font-size: 1rem; font-weight: 900; }
+.today-stat-label { font-size: 0.6rem; color: var(--text3); font-weight: 600; margin-top: 3px; }
+.today-stat-val.cal { color: var(--orange); }
+.today-stat-val.prot { color: var(--blue); }
+.today-stat-val.carb { color: var(--yellow); }
+.today-stat-val.fiber { color: var(--green); }
+
+.profile-menu-item {
+  display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+  border-bottom: 1px solid var(--border); background: var(--white); cursor: pointer;
+}
+.profile-menu-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.profile-menu-text { flex: 1; font-weight: 600; font-size: 0.875rem; }
+.profile-menu-arrow { color: var(--text3); }
+
+/* SUCCESS */
+.success-screen {
+  align-items: center; justify-content: center; padding: 40px 20px;
+  text-align: center; background: var(--white);
+}
+.success-anim { font-size: 5rem; animation: pop 0.5s ease; }
+@keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+.success-title { font-size: 1.5rem; font-weight: 900; margin-top: 20px; }
+.success-sub { color: var(--text2); margin-top: 8px; font-size: 0.875rem; }
+.track-order-btn {
+  margin-top: 30px; width: 100%; padding: 16px; border-radius: 14px;
+  background: var(--green); color: #fff; border: none; font-family: inherit;
+  font-size: 1rem; font-weight: 800; cursor: pointer;
+}
+
+/* SCROLL PADDING */
+.scroll-content { overflow-y: auto; flex: 1; padding-bottom: 140px; }
+
+/* UTILITY */
+.pb-20 { padding-bottom: 20px; }
+.mt-16 { margin-top: 16px; }
+.fw-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px; border-radius: 20px; font-size: 0.7rem; font-weight: 700;
+}
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%);
+  background: #0f172a; color: #fff; padding: 12px 20px;
+  border-radius: 12px; font-size: 0.82rem; font-weight: 600;
+  z-index: 999; animation: fadeIn 0.3s ease;
+  white-space: nowrap; box-shadow: var(--shadow-lg);
+}
+
+/* LOADING DOTS */
+.loading { display: flex; gap: 6px; justify-content: center; padding: 40px; }
+.loading span { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite; }
+.loading span:nth-child(2) { animation-delay: 0.2s; }
+.loading span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse { 0%,100%{transform:scale(1);opacity:0.5} 50%{transform:scale(1.4);opacity:1} }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 0; }
+
+@media (max-width: 430px) { body { max-width: 100%; } }
+</style>
+</head>
+<body>
+
+<!-- ===== SPLASH SCREEN ===== -->
+<div id="splash" class="screen active" style="position:relative;">
+  <div class="splash-blob splash-blob-1"></div>
+  <div class="splash-blob splash-blob-2"></div>
+  <div class="splash-logo-wrap">
+    <div class="splash-icon">🥗</div>
+    <div class="splash-title">FitBite</div>
+    <div class="splash-sub">Eat Smart. Live Strong.</div>
+    <div class="loading" style="margin-top: 50px;"><span></span><span></span><span></span></div>
+    <div class="splash-tagline">Healthy food delivered to your door 🚀</div>
+  </div>
+</div>
+
+<!-- ===== HOME SCREEN ===== -->
+<div id="home" class="screen" style="background: var(--bg);">
+  <div class="app-header">
+    <div class="header-row">
+      <div class="location-btn">
+        <span class="location-pin">📍</span>
+        <div>
+          <div class="location-text">Delivering to</div>
+          <div style="display:flex;align-items:center;">
+            <div class="location-name">Ahmedabad</div>
+            <span class="location-arrow">▼</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="goCart()">🛒<span class="badge" id="cart-badge" style="display:none">0</span></button>
+        <button class="icon-btn" onclick="goProfile()">👤</button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input class="search-bar" placeholder="Search healthy meals, salads, bowls…" readonly onclick="showToast('🔍 Search coming soon!')">
+    </div>
+  </div>
+
+  <div class="scroll-content">
+    <!-- GOAL BANNER -->
+    <div class="goal-banner">
+      <div class="goal-label">Today's Calorie Goal</div>
+      <div class="goal-title">1,850 kcal remaining 🎯</div>
+      <div class="goal-progress-wrap">
+        <div class="goal-progress-bar" style="width: 32%"></div>
+      </div>
+      <div class="goal-stats">
+        <span class="goal-stat">Consumed: <span>590 kcal</span></span>
+        <span class="goal-stat">Goal: <span>2,440 kcal</span></span>
+      </div>
+    </div>
+
+    <!-- PROMOS -->
+    <div style="padding: 0 0 4px; margin-bottom: 4px;">
+      <div class="scroll-x" style="padding: 4px 20px 12px;">
+        <div class="promo-card green" onclick="showToast('🎉 FITBITE25 applied!')">
+          <div class="promo-title">25% OFF</div>
+          <div class="promo-sub">On your first healthy order</div>
+          <div class="promo-code">FITBITE25</div>
+          <div class="promo-emoji">🥗</div>
+        </div>
+        <div class="promo-card orange" onclick="showToast('🔥 Free delivery applied!')">
+          <div class="promo-title">Free Delivery</div>
+          <div class="promo-sub">Orders above ₹399</div>
+          <div class="promo-code">FREEFIT</div>
+          <div class="promo-emoji">🏃</div>
+        </div>
+        <div class="promo-card blue" onclick="showToast('💪 Protein offer saved!')">
+          <div class="promo-title">Protein Week</div>
+          <div class="promo-sub">Extra protein meals at ₹49</div>
+          <div class="promo-code">PROTEIN49</div>
+          <div class="promo-emoji">💪</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="section" style="padding-bottom: 0;">
+      <div class="section-header">
+        <div class="section-title">What's your goal? 🎯</div>
+      </div>
+    </div>
+    <div class="scroll-x" style="padding-bottom: 16px;">
+      <button class="cat-pill active" onclick="filterCat(this,'all')">🍽️ All</button>
+      <button class="cat-pill" onclick="filterCat(this,'weight-loss')">⚖️ Weight Loss</button>
+      <button class="cat-pill" onclick="filterCat(this,'muscle')">💪 Muscle Gain</button>
+      <button class="cat-pill" onclick="filterCat(this,'keto')">🥑 Keto</button>
+      <button class="cat-pill" onclick="filterCat(this,'vegan')">🌱 Vegan</button>
+      <button class="cat-pill" onclick="filterCat(this,'diabetic')">💉 Diabetic</button>
+    </div>
+
+    <!-- NEARBY RESTAURANTS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Healthy Kitchens Near You</div>
+        <button class="see-all">See all →</button>
+      </div>
+      <div class="scroll-x" style="padding: 4px 20px 8px;">
+        <div class="rest-card" onclick="openRestaurant('green-bowl')">
+          <div class="rest-img" style="background: linear-gradient(135deg,#dcfce7,#86efac);">
+            🥗<span class="rest-discount">20% OFF</span>
+            <span class="rest-veg">🌱 Pure Veg</span>
+          </div>
+          <div class="rest-info">
+            <div class="rest-name">The Green Bowl</div>
+            <div class="rest-meta">
+              <span class="rest-rating">⭐ 4.8</span>
+              <span class="rest-dot"></span>
+              <span class="rest-time">25–30 min</span>
+            </div>
+            <div class="rest-cuisine">Salads • Bowls • Wraps</div>
+            <div class="rest-calorie-tag">🔥 Low Cal Meals</div>
+          </div>
+        </div>
+        <div class="rest-card" onclick="openRestaurant('protein-hub')">
+          <div class="rest-img" style="background: linear-gradient(135deg,#dbeafe,#93c5fd);">
+            🍗<span class="rest-discount">₹49 Del</span>
+          </div>
+          <div class="rest-info">
+            <div class="rest-name">Protein Hub</div>
+            <div class="rest-meta">
+              <span class="rest-rating">⭐ 4.6</span>
+              <span class="rest-dot"></span>
+              <span class="rest-time">30–40 min</span>
+            </div>
+            <div class="rest-cuisine">Grilled • High Protein • Keto</div>
+            <div class="rest-calorie-tag">💪 High Protein</div>
+          </div>
+        </div>
+        <div class="rest-card" onclick="openRestaurant('juice-bar')">
+          <div class="rest-img" style="background: linear-gradient(135deg,#fef3c7,#fde68a);">
+            🥤<span class="rest-discount">Buy 2 Get 1</span>
+            <span class="rest-veg">🌱 Vegan</span>
+          </div>
+          <div class="rest-info">
+            <div class="rest-name">Juice & Smoothie Bar</div>
+            <div class="rest-meta">
+              <span class="rest-rating">⭐ 4.9</span>
+              <span class="rest-dot"></span>
+              <span class="rest-time">15–20 min</span>
+            </div>
+            <div class="rest-cuisine">Juices • Smoothies • Detox</div>
+            <div class="rest-calorie-tag">🌿 Detox Friendly</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POPULAR ITEMS -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">🔥 Popular Right Now</div>
+        <button class="see-all">See all →</button>
+      </div>
+      <div class="food-grid" id="popularGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <div style="height: 16px;"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="goHome()"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="goExplore()"><span class="nav-icon">🔍</span><span class="nav-label">Explore</span></button>
+    <button class="nav-item" onclick="goCart()"><span class="nav-icon">🛒</span><span class="nav-label">Cart</span></button>
+    <button class="nav-item" onclick="goProfile()"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+  </div>
+
+  <!-- CART BAR -->
+  <div class="cart-bar" id="home-cart-bar" onclick="goCart()">
+    <div class="cart-bar-left">
+      <span class="cart-items-count" id="home-cart-count">0 items</span>
+      <span class="cart-total" id="home-cart-total">₹0</span>
+    </div>
+    <div class="cart-bar-right">View Cart →</div>
+  </div>
+</div>
+
+<!-- ===== RESTAURANT DETAIL ===== -->
+<div id="restaurant" class="screen" style="background: var(--bg);">
+  <div style="overflow-y: auto; flex:1; padding-bottom: 100px;">
+    <div class="rest-hero" id="rest-hero">
+      <button class="hero-back" onclick="goHome()">←</button>
+      <button class="hero-fav" id="hero-fav" onclick="toggleFav()">🤍</button>
+    </div>
+    <div class="rest-detail-info">
+      <div class="rest-detail-name" id="rest-detail-name">The Green Bowl</div>
+      <div class="rest-detail-meta">
+        <div class="detail-stat"><div class="detail-stat-val" style="color:var(--green)">⭐ 4.8</div><div class="detail-stat-label">Rating</div></div>
+        <div class="detail-divider"></div>
+        <div class="detail-stat"><div class="detail-stat-val">25 min</div><div class="detail-stat-label">Delivery</div></div>
+        <div class="detail-divider"></div>
+        <div class="detail-stat"><div class="detail-stat-val">₹49</div><div class="detail-stat-label">Del. Fee</div></div>
+        <div class="detail-divider"></div>
+        <div class="detail-stat"><div class="detail-stat-val" style="color:var(--orange)">Low Cal</div><div class="detail-stat-label">Category</div></div>
+      </div>
+    </div>
+    <!-- TODAY'S AVG NUTRITION -->
+    <div class="nutrition-summary">
+      <div class="nut-chip cal"><div class="nut-chip-val">420</div><div class="nut-chip-label">avg Cal</div></div>
+      <div class="nut-chip prot"><div class="nut-chip-val">28g</div><div class="nut-chip-label">Protein</div></div>
+      <div class="nut-chip carb"><div class="nut-chip-val">38g</div><div class="nut-chip-label">Carbs</div></div>
+      <div class="nut-chip fat"><div class="nut-chip-val">12g</div><div class="nut-chip-label">Fats</div></div>
+      <div class="nut-chip fiber"><div class="nut-chip-val">8g</div><div class="nut-chip-label">Fiber</div></div>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="switchTab(this,'recommended')">⭐ Recommended</button>
+      <button class="menu-tab" onclick="switchTab(this,'salads')">🥗 Salads</button>
+      <button class="menu-tab" onclick="switchTab(this,'bowls')">🍲 Bowls</button>
+      <button class="menu-tab" onclick="switchTab(this,'wraps')">🌯 Wraps</button>
+      <button class="menu-tab" onclick="switchTab(this,'drinks')">🥤 Drinks</button>
+    </div>
+    <div id="menu-list"><!-- JS --></div>
+  </div>
+
+  <div class="cart-bar" id="rest-cart-bar" onclick="goCart()">
+    <div class="cart-bar-left">
+      <span class="cart-items-count" id="rest-cart-count">0 items</span>
+      <span class="cart-total" id="rest-cart-total">₹0</span>
+    </div>
+    <div class="cart-bar-right">View Cart →</div>
+  </div>
+</div>
+
+<!-- ===== CART SCREEN ===== -->
+<div id="cart" class="screen" style="background: var(--bg);">
+  <div style="overflow-y: auto; flex:1; padding-bottom: 100px;">
+    <div class="cart-header">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button onclick="goHome()" style="background:none;border:none;cursor:pointer;font-size:1.2rem;">←</button>
+        <h2>Your Cart 🛒</h2>
+      </div>
+    </div>
+    <div id="cart-items-list"><!-- JS --></div>
+    <div class="cart-nut-box" id="cart-nut-box" style="display:none">
+      <div class="cart-nut-title">🔥 Total Nutrition in Cart</div>
+      <div class="cart-nut-grid" id="cart-nut-grid"><!-- JS --></div>
+    </div>
+    <div class="bill-box" id="bill-box" style="display:none">
+      <div class="bill-row"><span>Item Total</span><span id="bill-item-total">₹0</span></div>
+      <div class="bill-row"><span>Delivery Fee</span><span>₹49</span></div>
+      <div class="bill-row"><span>GST (5%)</span><span id="bill-gst">₹0</span></div>
+      <div class="bill-row total"><span>To Pay</span><span id="bill-total">₹0</span></div>
+    </div>
+    <div id="empty-cart" style="text-align:center; padding: 60px 20px;">
+      <div style="font-size:4rem;">🛒</div>
+      <div style="font-size:1.1rem;font-weight:800;margin-top:16px;">Your cart is empty!</div>
+      <div style="color:var(--text2);margin-top:8px;font-size:0.875rem;">Add healthy meals to get started</div>
+      <button onclick="goHome()" style="margin-top:24px;padding:14px 32px;background:var(--green);color:#fff;border:none;border-radius:12px;font-size:0.9rem;font-weight:800;cursor:pointer;font-family:inherit;">Browse Meals</button>
+    </div>
+  </div>
+
+  <button class="checkout-btn" id="checkout-btn" style="display:none" onclick="placeOrder()">
+    <span>Place Order 🚀</span>
+    <span id="checkout-total">₹0</span>
+  </button>
+
+  <div class="bottom-nav">
+    <button class="nav-item" onclick="goHome()"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="goExplore()"><span class="nav-icon">🔍</span><span class="nav-label">Explore</span></button>
+    <button class="nav-item active"><span class="nav-icon">🛒</span><span class="nav-label">Cart</span></button>
+    <button class="nav-item" onclick="goProfile()"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== PROFILE SCREEN ===== -->
+<div id="profile" class="screen" style="background: var(--bg);">
+  <div style="overflow-y:auto;flex:1;padding-bottom:80px;">
+    <div class="profile-header">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <button onclick="goHome()" style="background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:1rem;color:#fff;">←</button>
+      </div>
+      <div class="profile-avatar">👤</div>
+      <div class="profile-name">Rahul Sharma</div>
+      <div class="profile-goal">🎯 Goal: Weight Loss • 1,850 kcal / day</div>
+    </div>
+    <div class="today-stats">
+      <div class="today-stat"><div class="today-stat-val cal">590</div><div class="today-stat-label">Calories</div></div>
+      <div class="today-stat"><div class="today-stat-val prot">42g</div><div class="today-stat-label">Protein</div></div>
+      <div class="today-stat"><div class="today-stat-val carb">68g</div><div class="today-stat-label">Carbs</div></div>
+      <div class="today-stat"><div class="today-stat-val fiber">12g</div><div class="today-stat-label">Fiber</div></div>
+    </div>
+    <div style="padding: 0 20px; margin-bottom: 16px;">
+      <div style="background:var(--white);border-radius:16px;padding:16px;border:1px solid var(--border);">
+        <div style="font-size:0.8rem;font-weight:700;color:var(--text2);margin-bottom:10px;">Today's Progress</div>
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:600;margin-bottom:4px;"><span>Calories</span><span style="color:var(--orange)">590 / 2440</span></div>
+          <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:24%;height:100%;background:var(--orange);border-radius:4px;"></div></div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:600;margin-bottom:4px;"><span>Protein</span><span style="color:var(--blue)">42g / 120g</span></div>
+          <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:35%;height:100%;background:var(--blue);border-radius:4px;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;font-weight:600;margin-bottom:4px;"><span>Fiber</span><span style="color:var(--green)">12g / 35g</span></div>
+          <div style="height:8px;background:var(--border);border-radius:4px;overflow:hidden;"><div style="width:34%;height:100%;background:var(--green);border-radius:4px;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--white);margin-bottom:8px;">
+      <div class="profile-menu-item"><div class="profile-menu-icon" style="background:#dcfce7;">📋</div><div class="profile-menu-text">My Orders</div><span class="profile-menu-arrow">›</span></div>
+      <div class="profile-menu-item"><div class="profile-menu-icon" style="background:#dbeafe;">🎯</div><div class="profile-menu-text">Edit Diet Goals</div><span class="profile-menu-arrow">›</span></div>
+      <div class="profile-menu-item"><div class="profile-menu-icon" style="background:#fef3c7;">❤️</div><div class="profile-menu-text">Saved Meals</div><span class="profile-menu-arrow">›</span></div>
+      <div class="profile-menu-item"><div class="profile-menu-icon" style="background:#f3e8ff;">💳</div><div class="profile-menu-text">Payment Methods</div><span class="profile-menu-arrow">›</span></div>
+      <div class="profile-menu-item"><div class="profile-menu-icon" style="background:#fee2e2;">📍</div><div class="profile-menu-text">Saved Addresses</div><span class="profile-menu-arrow">›</span></div>
+      <div class="profile-menu-item" onclick="showToast('Logged out!')"><div class="profile-menu-icon" style="background:var(--bg);">🚪</div><div class="profile-menu-text" style="color:var(--red);">Log Out</div><span class="profile-menu-arrow" style="color:var(--red);">›</span></div>
+    </div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-item" onclick="goHome()"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+    <button class="nav-item" onclick="goExplore()"><span class="nav-icon">🔍</span><span class="nav-label">Explore</span></button>
+    <button class="nav-item" onclick="goCart()"><span class="nav-icon">🛒</span><span class="nav-label">Cart</span></button>
+    <button class="nav-item active"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+  </div>
+</div>
+
+<!-- ===== ORDER SUCCESS ===== -->
+<div id="success" class="screen success-screen">
+  <div class="success-anim">🎉</div>
+  <div class="success-title">Order Placed!</div>
+  <div class="success-sub">Your healthy meal is being prepared.<br>Estimated delivery: <strong>28 minutes</strong></div>
+  <div style="margin:28px 0;background:var(--green-pale);border:1px solid var(--green-light);border-radius:16px;padding:20px;width:100%;">
+    <div style="font-weight:800;color:var(--green-dark);margin-bottom:12px;">🔥 Today's Nutrition Summary</div>
+    <div id="success-nutrition"><!-- JS --></div>
+  </div>
+  <button class="track-order-btn" onclick="goHome()">🏠 Back to Home</button>
+</div>
+
+<!-- ===== NUTRITION MODAL ===== -->
+<div class="modal-overlay" id="nut-modal" onclick="closeModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-food-header">
+      <div class="modal-food-img" id="modal-emoji"></div>
+      <div>
+        <div class="modal-food-name" id="modal-name"></div>
+        <div class="modal-food-sub" id="modal-sub"></div>
+        <div class="modal-food-price" id="modal-price"></div>
+      </div>
+    </div>
+    <!-- HEALTH SCORE -->
+    <div class="health-score" id="modal-health-score"></div>
+    <!-- NUTRITION BARS -->
+    <div class="nut-chart">
+      <div class="nut-chart-title">📊 Nutritional Breakdown (per serving)</div>
+      <div class="nut-row">
+        <span class="nut-label">🔥 Calories</span>
+        <div class="nut-bar-wrap"><div class="nut-bar cal" id="bar-cal" style="width:0%"></div></div>
+        <span class="nut-val" id="val-cal"></span>
+      </div>
+      <div class="nut-row">
+        <span class="nut-label">💪 Protein</span>
+        <div class="nut-bar-wrap"><div class="nut-bar prot" id="bar-prot" style="width:0%"></div></div>
+        <span class="nut-val" id="val-prot"></span>
+      </div>
+      <div class="nut-row">
+        <span class="nut-label">🌾 Carbs</span>
+        <div class="nut-bar-wrap"><div class="nut-bar carb" id="bar-carb" style="width:0%"></div></div>
+        <span class="nut-val" id="val-carb"></span>
+      </div>
+      <div class="nut-row">
+        <span class="nut-label">🧈 Fats</span>
+        <div class="nut-bar-wrap"><div class="nut-bar fat" id="bar-fat" style="width:0%"></div></div>
+        <span class="nut-val" id="val-fat"></span>
+      </div>
+      <div class="nut-row">
+        <span class="nut-label">🌿 Fiber</span>
+        <div class="nut-bar-wrap"><div class="nut-bar fiber" id="bar-fiber" style="width:0%"></div></div>
+        <span class="nut-val" id="val-fiber"></span>
+      </div>
+    </div>
+    <!-- QTY -->
+    <div class="modal-qty-row">
+      <span class="modal-qty-label">Quantity</span>
+      <div class="modal-qty-ctrl">
+        <button class="modal-qty-btn" onclick="modalQty(-1)">−</button>
+        <span class="modal-qty-num" id="modal-qty">1</span>
+        <button class="modal-qty-btn" onclick="modalQty(1)">+</button>
+      </div>
+    </div>
+    <button class="add-to-cart-btn" onclick="addToCartFromModal()">
+      <span>Add to Cart</span>
+      <span id="modal-add-total">₹0</span>
+    </button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const MENU_DATA = {
+  'green-bowl': {
+    name: 'The Green Bowl',
+    hero: '🥗',
+    heroBg: 'linear-gradient(135deg,#dcfce7,#4ade80)',
+    items: [
+      { id:'gb1', name:'Power Greens Salad', emoji:'🥗', desc:'Spinach, kale, quinoa, cherry tomatoes, cucumber, lemon vinaigrette', price:249, cal:320, protein:18, carbs:35, fat:10, fiber:9, veg:true, tag:'Low Carb', bg:'#dcfce7', score:92 },
+      { id:'gb2', name:'Quinoa Buddha Bowl', emoji:'🍲', desc:'Quinoa, roasted veggies, hummus, chickpeas, tahini dressing', price:299, cal:420, protein:22, carbs:55, fat:14, fiber:11, veg:true, tag:'High Fiber', bg:'#fef3c7', score:88 },
+      { id:'gb3', name:'Avocado Wrap', emoji:'🌯', desc:'Whole wheat wrap, avocado, grilled paneer, sprouts, mint chutney', price:219, cal:380, protein:20, carbs:42, fat:16, fiber:7, veg:true, tag:'Balanced', bg:'#eff6ff', score:85 },
+      { id:'gb4', name:'Greek Yogurt Bowl', emoji:'🫙', desc:'Greek yogurt, granola, mixed berries, honey, chia seeds', price:179, cal:280, protein:15, carbs:38, fat:6, fiber:5, veg:true, tag:'Low Cal', bg:'#f3e8ff', score:79 },
+      { id:'gb5', name:'Detox Green Soup', emoji:'🍵', desc:'Broccoli, spinach, mint, ginger, lemon — rich in antioxidants', price:199, cal:180, protein:8, carbs:22, fat:5, fiber:6, veg:true, tag:'Detox', bg:'#dcfce7', score:94 },
+      { id:'gb6', name:'Sprout Chaat Bowl', emoji:'🫛', desc:'Mixed sprouts, pomegranate, raw mango, roasted spices, lime', price:159, cal:210, protein:12, carbs:28, fat:4, fiber:8, veg:true, tag:'High Protein', bg:'#fff7ed', score:90 },
+    ]
+  },
+  'protein-hub': {
+    name: 'Protein Hub',
+    hero: '🍗',
+    heroBg: 'linear-gradient(135deg,#dbeafe,#60a5fa)',
+    items: [
+      { id:'ph1', name:'Grilled Chicken Bowl', emoji:'🍗', desc:'200g grilled chicken breast, brown rice, steamed broccoli, sweet potato', price:349, cal:520, protein:48, carbs:45, fat:12, fiber:6, veg:false, tag:'High Protein', bg:'#dbeafe', score:95 },
+      { id:'ph2', name:'Egg White Omelette', emoji:'🥚', desc:'6 egg whites, spinach, mushrooms, capsicum, served with multigrain toast', price:199, cal:290, protein:36, carbs:18, fat:6, fiber:3, veg:true, tag:'Keto Friendly', bg:'#fef3c7', score:88 },
+      { id:'ph3', name:'Tuna Salad Bowl', emoji:'🐟', desc:'Tuna, avocado, mixed greens, cherry tomatoes, olive oil dressing', price:329, cal:350, protein:42, carbs:12, fat:14, fiber:5, veg:false, tag:'Low Carb', bg:'#eff6ff', score:93 },
+      { id:'ph4', name:'Paneer Tikka Bowl', emoji:'🧀', desc:'Grilled paneer, quinoa, roasted veggies, mint raita, spices', price:279, cal:440, protein:32, carbs:40, fat:18, fiber:7, veg:true, tag:'Veg Protein', bg:'#f3e8ff', score:86 },
+    ]
+  },
+  'juice-bar': {
+    name: 'Juice & Smoothie Bar',
+    hero: '🥤',
+    heroBg: 'linear-gradient(135deg,#fef3c7,#fde68a)',
+    items: [
+      { id:'jb1', name:'Green Detox Smoothie', emoji:'🥬', desc:'Spinach, cucumber, apple, ginger, lemon, coconut water', price:149, cal:140, protein:4, carbs:28, fat:1, fiber:4, veg:true, tag:'Detox', bg:'#dcfce7', score:96 },
+      { id:'jb2', name:'Protein Berry Shake', emoji:'🫐', desc:'Whey protein, mixed berries, banana, almond milk, flax seeds', price:199, cal:310, protein:28, carbs:38, fat:6, fiber:5, veg:true, tag:'Post Workout', bg:'#f3e8ff', score:91 },
+      { id:'jb3', name:'Golden Turmeric Latte', emoji:'☕', desc:'Oat milk, turmeric, ginger, cinnamon, black pepper, honey', price:129, cal:120, protein:3, carbs:20, fat:3, fiber:1, veg:true, tag:'Anti-Inflammatory', bg:'#fef3c7', score:88 },
+      { id:'jb4', name:'Mango Chia Cooler', emoji:'🥭', desc:'Fresh mango, coconut water, chia seeds, lime, mint', price:159, cal:180, protein:3, carbs:35, fat:4, fiber:6, veg:true, tag:'Hydrating', bg:'#fff7ed', score:82 },
+    ]
+  }
+};
+
+const POPULAR_ITEMS = [
+  { id:'gb1', name:'Power Greens Salad', emoji:'🥗', price:249, cal:320, protein:18, carbs:35, fat:10, fiber:9, tag:'Best Seller', bg:'#dcfce7' },
+  { id:'ph1', name:'Grilled Chicken Bowl', emoji:'🍗', price:349, cal:520, protein:48, carbs:45, fat:12, fiber:6, tag:'High Protein', bg:'#dbeafe' },
+  { id:'gb5', name:'Detox Green Soup', emoji:'🍵', price:199, cal:180, protein:8, carbs:22, fat:5, fiber:6, tag:'Detox', bg:'#dcfce7' },
+  { id:'jb1', name:'Green Detox Smoothie', emoji:'🥬', price:149, cal:140, protein:4, carbs:28, fat:1, fiber:4, tag:'Trending', bg:'#f0fdf4' },
+];
+
+// ===== CART STATE =====
+let cart = [];
+let currentItem = null;
+let modalQtyVal = 1;
+let isFav = false;
+let currentRestaurant = 'green-bowl';
+
+// ===== SCREEN NAV =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => { s.style.display='none'; s.classList.remove('active'); });
+  const el = document.getElementById(id);
+  el.style.display = 'flex';
+  setTimeout(() => el.classList.add('active'), 10);
+}
+
+function goHome() { showScreen('home'); updateCartBar(); }
+function goCart() { showScreen('cart'); renderCart(); }
+function goProfile() { showScreen('profile'); }
+function goExplore() { showToast('🔍 Explore coming soon!'); }
+
+// ===== SPLASH =====
+setTimeout(() => showScreen('home'), 2200);
+
+// ===== POPULAR GRID =====
+function renderPopular() {
+  const grid = document.getElementById('popularGrid');
+  grid.innerHTML = POPULAR_ITEMS.map(item => `
+    <div class="food-card" onclick="openNutModal('${item.id}', 'popular')">
+      <div class="food-img" style="background:${item.bg}">
+        ${item.emoji}
+        <span class="food-badge">${item.tag}</span>
+      </div>
+      <div class="food-body">
+        <div class="food-name">${item.name}</div>
+        <div class="food-cal">🔥 ${item.cal} kcal</div>
+        <div class="food-macros">
+          <span class="macro-tag macro-p">P: ${item.protein}g</span>
+          <span class="macro-tag macro-c">C: ${item.carbs}g</span>
+          <span class="macro-tag macro-f">F: ${item.fiber}g</span>
+        </div>
+        <div class="food-price-row">
+          <span class="food-price">₹${item.price}</span>
+          <div id="ctrl-${item.id}" class="add-btn-wrap">
+            <button class="add-btn" onclick="event.stopPropagation(); quickAdd('${item.id}')">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== RESTAURANT =====
+function openRestaurant(id) {
+  currentRestaurant = id;
+  const rest = MENU_DATA[id];
+  document.getElementById('rest-detail-name').textContent = rest.name;
+  const hero = document.getElementById('rest-hero');
+  hero.style.background = rest.heroBg;
+  hero.innerHTML = `
+    <button class="hero-back" onclick="goHome()">←</button>
+    <button class="hero-fav" id="hero-fav" onclick="toggleFav()">${isFav ? '❤️' : '🤍'}</button>
+    <span style="font-size:5rem">${rest.hero}</span>
+  `;
+  renderMenu(id, 'recommended');
+  showScreen('restaurant');
+}
+
+function renderMenu(restId, category) {
+  const items = MENU_DATA[restId].items;
+  const list = document.getElementById('menu-list');
+  list.innerHTML = items.map(item => `
+    <div class="menu-item" onclick="openNutModal('${item.id}', '${restId}')">
+      <div class="menu-item-img" style="background:${item.bg}">${item.emoji}</div>
+      <div class="menu-item-info">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div ${item.veg ? 'class="veg-dot"' : 'class="nonveg-dot"'}></div>
+          <div class="menu-item-name">${item.name}</div>
+        </div>
+        <div class="menu-item-desc">${item.desc}</div>
+        <div class="menu-item-macros">
+          <span class="calorie-pill">🔥 ${item.cal} kcal</span>
+          <span class="macro-tag macro-p">P: ${item.protein}g</span>
+          <span class="macro-tag macro-c">C: ${item.carbs}g</span>
+          <span class="macro-tag macro-f">Fiber: ${item.fiber}g</span>
+        </div>
+        <div class="menu-item-price-row">
+          <span class="food-price">₹${item.price}</span>
+          <div id="ctrl-menu-${item.id}">
+            ${getCartCtrlHTML(item.id, 'menu')}
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderMenu(currentRestaurant, tab);
+}
+
+function toggleFav() {
+  isFav = !isFav;
+  document.getElementById('hero-fav').textContent = isFav ? '❤️' : '🤍';
+  showToast(isFav ? '❤️ Added to favourites!' : '🤍 Removed from favourites');
+}
+
+// ===== NUTRITION MODAL =====
+function getAllItem(id) {
+  for (const rest of Object.values(MENU_DATA)) {
+    const found = rest.items.find(i => i.id === id);
+    if (found) return found;
+  }
+  const pop = POPULAR_ITEMS.find(i => i.id === id);
+  if (pop) return { ...pop, desc:'Fresh and healthy', score:85, veg:true };
+  return null;
+}
+
+function openNutModal(id, source) {
+  const item = getAllItem(id);
+  if (!item) return;
+  currentItem = item;
+  modalQtyVal = getCartQty(id) || 1;
+
+  document.getElementById('modal-emoji').textContent = item.emoji;
+  document.getElementById('modal-name').textContent = item.name;
+  document.getElementById('modal-sub').textContent = item.desc || '';
+  document.getElementById('modal-price').textContent = `₹${item.price}`;
+  document.getElementById('modal-qty').textContent = modalQtyVal;
+  document.getElementById('modal-add-total').textContent = `₹${item.price * modalQtyVal}`;
+
+  // Health score
+  const score = item.score || 80;
+  const scoreColor = score >= 90 ? 'var(--green)' : score >= 75 ? 'var(--yellow)' : 'var(--orange)';
+  const scoreText = score >= 90 ? 'Excellent Choice! 🌟' : score >= 75 ? 'Good for you! ✅' : 'Moderate — enjoy in balance';
+  const scoreDesc = score >= 90 ? 'This meal is packed with nutrients and fits well in a balanced diet.' : 'Good nutritional profile with room for balance.';
+  document.getElementById('modal-health-score').innerHTML = `
+    <div class="health-score-circle" style="background:${scoreColor}">
+      <div class="hs-num">${score}</div><div class="hs-max">/ 100</div>
+    </div>
+    <div class="hs-text"><h4>${scoreText}</h4><p>${scoreDesc}</p></div>
+  `;
+
+  // Bars
+  const maxes = { cal: 800, prot: 60, carb: 80, fat: 40, fiber: 15 };
+  const setBar = (key, val, unit) => {
+    const bar = document.getElementById('bar-' + key);
+    const lbl = document.getElementById('val-' + key);
+    if (bar) { bar.style.width = Math.min(100, (val / maxes[key]) * 100) + '%'; }
+    if (lbl) lbl.textContent = val + unit;
+  };
+  setBar('cal', item.cal, ' kcal');
+  setBar('prot', item.protein, 'g');
+  setBar('carb', item.carbs, 'g');
+  setBar('fat', item.fat, 'g');
+  setBar('fiber', item.fiber, 'g');
+
+  document.getElementById('nut-modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('nut-modal')) {
+    document.getElementById('nut-modal').classList.remove('open');
+  }
+}
+
+function modalQty(delta) {
+  modalQtyVal = Math.max(1, modalQtyVal + delta);
+  document.getElementById('modal-qty').textContent = modalQtyVal;
+  if (currentItem) document.getElementById('modal-add-total').textContent = `₹${currentItem.price * modalQtyVal}`;
+}
+
+function addToCartFromModal() {
+  if (!currentItem) return;
+  addToCart(currentItem, modalQtyVal);
+  document.getElementById('nut-modal').classList.remove('open');
+  showToast(`✅ ${currentItem.name} added to cart!`);
+}
+
+// ===== CART =====
+function getCartQty(id) {
+  const ci = cart.find(c => c.id === id);
+  return ci ? ci.qty : 0;
+}
+
+function addToCart(item, qty = 1) {
+  const existing = cart.find(c => c.id === item.id);
+  if (existing) { existing.qty += qty; }
+  else { cart.push({ ...item, qty }); }
+  updateCartBar();
+  updateCartBadge();
+  updatePopularCtrl(item.id);
+  updateMenuCtrl(item.id);
+}
+
+function quickAdd(id) {
+  const item = getAllItem(id);
+  if (!item) return;
+  addToCart(item, 1);
+  showToast(`✅ ${item.name} added!`);
+}
+
+function changeQty(id, delta) {
+  const ci = cart.find(c => c.id === id);
+  if (!ci) return;
+  ci.qty += delta;
+  if (ci.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartBar();
+  updateCartBadge();
+  renderCart();
+  updatePopularCtrl(id);
+  updateMenuCtrl(id);
+}
+
+function getCartCtrlHTML(id, prefix) {
+  const qty = getCartQty(id);
+  if (qty === 0) return `<button class="add-btn" onclick="event.stopPropagation(); quickAdd('${id}')">+</button>`;
+  return `<div class="qty-ctrl">
+    <button class="qty-btn" onclick="event.stopPropagation(); changeQty('${id}',-1)">−</button>
+    <span class="qty-num">${qty}</span>
+    <button class="qty-btn" onclick="event.stopPropagation(); changeQty('${id}',1)">+</button>
+  </div>`;
+}
+
+function updatePopularCtrl(id) {
+  const wrap = document.getElementById(`ctrl-${id}`);
+  if (wrap) wrap.innerHTML = getCartCtrlHTML(id, 'pop');
+}
+
+function updateMenuCtrl(id) {
+  const wrap = document.getElementById(`ctrl-menu-${id}`);
+  if (wrap) wrap.innerHTML = getCartCtrlHTML(id, 'menu');
+}
+
+function getCartTotal() { return cart.reduce((s, c) => s + c.price * c.qty, 0); }
+function getCartCount() { return cart.reduce((s, c) => s + c.qty, 0); }
+
+function updateCartBar() {
+  const total = getCartTotal();
+  const count = getCartCount();
+  const bars = ['home-cart-bar', 'rest-cart-bar'];
+  bars.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      if (count > 0) { el.style.display = 'flex'; el.style.animation = 'slideUp 0.3s ease'; }
+      else el.style.display = 'none';
+    }
+  });
+  const elems = [['home-cart-count', 'rest-cart-count'], ['home-cart-total', 'rest-cart-total']];
+  document.querySelectorAll('[id$="-cart-count"]').forEach(el => el.textContent = count + ' item' + (count !== 1 ? 's' : ''));
+  document.querySelectorAll('[id$="-cart-total"]').forEach(el => el.textContent = `₹${total}`);
+}
+
+function updateCartBadge() {
+  const count = getCartCount();
+  const badge = document.getElementById('cart-badge');
+  if (badge) { badge.style.display = count > 0 ? 'flex' : 'none'; badge.textContent = count; }
+}
+
+function renderCart() {
+  const list = document.getElementById('cart-items-list');
+  const emptyEl = document.getElementById('empty-cart');
+  const nutBox = document.getElementById('cart-nut-box');
+  const billBox = document.getElementById('bill-box');
+  const checkoutBtn = document.getElementById('checkout-btn');
+
+  if (cart.length === 0) {
+    list.innerHTML = ''; emptyEl.style.display = 'block';
+    nutBox.style.display = 'none'; billBox.style.display = 'none';
+    if(checkoutBtn) checkoutBtn.style.display = 'none';
+    return;
+  }
+  emptyEl.style.display = 'none'; nutBox.style.display = 'block'; billBox.style.display = 'block';
+  if(checkoutBtn) checkoutBtn.style.display = 'flex';
+
+  list.innerHTML = cart.map(item => `
+    <div class="cart-item-row">
+      <div class="cart-item-img" style="background:${item.bg || '#dcfce7'}">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-cal">🔥 ${item.cal} kcal · P: ${item.protein}g · C: ${item.carbs}g</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <span class="cart-item-price">₹${item.price * item.qty}</span>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Nutrition totals
+  const totals = cart.reduce((acc, item) => ({
+    cal: acc.cal + item.cal * item.qty,
+    prot: acc.prot + item.protein * item.qty,
+    carbs: acc.carbs + item.carbs * item.qty,
+    fat: acc.fat + item.fat * item.qty,
+    fiber: acc.fiber + item.fiber * item.qty,
+  }), { cal:0, prot:0, carbs:0, fat:0, fiber:0 });
+
+  document.getElementById('cart-nut-grid').innerHTML = `
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--orange)">${totals.cal}</div><div class="cart-nut-label">Calories</div></div>
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--blue)">${totals.prot}g</div><div class="cart-nut-label">Protein</div></div>
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--yellow)">${totals.carbs}g</div><div class="cart-nut-label">Carbs</div></div>
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--purple)">${totals.fat}g</div><div class="cart-nut-label">Fats</div></div>
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--green)">${totals.fiber}g</div><div class="cart-nut-label">Fiber</div></div>
+    <div class="cart-nut-item"><div class="cart-nut-val" style="color:var(--text)">${Math.round(totals.prot*4+totals.carbs*4+totals.fat*9)}</div><div class="cart-nut-label">Cal (calc)</div></div>
+  `;
+
+  const itemTotal = getCartTotal();
+  const gst = Math.round(itemTotal * 0.05);
+  const grandTotal = itemTotal + 49 + gst;
+  document.getElementById('bill-item-total').textContent = `₹${itemTotal}`;
+  document.getElementById('bill-gst').textContent = `₹${gst}`;
+  document.getElementById('bill-total').textContent = `₹${grandTotal}`;
+  document.getElementById('checkout-total').textContent = `₹${grandTotal}`;
+  document.getElementById('checkout-btn').textContent = '';
+  document.getElementById('checkout-btn').innerHTML = `<span>Place Order 🚀</span><span>₹${grandTotal}</span>`;
+}
+
+function placeOrder() {
+  const totals = cart.reduce((acc, item) => ({
+    cal: acc.cal + item.cal * item.qty,
+    prot: acc.prot + item.protein * item.qty,
+    carbs: acc.carbs + item.carbs * item.qty,
+    fat: acc.fat + item.fat * item.qty,
+    fiber: acc.fiber + item.fiber * item.qty,
+  }), { cal:0, prot:0, carbs:0, fat:0, fiber:0 });
+
+  document.getElementById('success-nutrition').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="text-align:center;padding:10px;background:var(--white);border-radius:12px;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--orange)">${totals.cal}</div>
+        <div style="font-size:0.7rem;color:var(--text3);font-weight:600">Calories</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--white);border-radius:12px;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--blue)">${totals.prot}g</div>
+        <div style="font-size:0.7rem;color:var(--text3);font-weight:600">Protein</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--white);border-radius:12px;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--yellow)">${totals.carbs}g</div>
+        <div style="font-size:0.7rem;color:var(--text3);font-weight:600">Carbs</div>
+      </div>
+      <div style="text-align:center;padding:10px;background:var(--white);border-radius:12px;">
+        <div style="font-size:1.2rem;font-weight:900;color:var(--green)">${totals.fiber}g</div>
+        <div style="font-size:0.7rem;color:var(--text3);font-weight:600">Fiber</div>
+      </div>
+    </div>
+  `;
+  cart = [];
+  updateCartBar();
+  updateCartBadge();
+  showScreen('success');
+}
+
+// ===== CATEGORY FILTER =====
+function filterCat(btn, cat) {
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  showToast(`Showing ${btn.textContent.trim()} meals 🎯`);
+}
+
+// ===== TOAST =====
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 2800);
+}
+
+// ===== INIT =====
+renderPopular();
+</script>
+</body>
+</html>
